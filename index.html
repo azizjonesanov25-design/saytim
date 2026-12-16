@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="uz">
+ <head>
+  <!-- index.html: sahifa tuzilishi va loyiha bo‘limlari. -->
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   ALGORITHM ARENA
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <div id="app">
+   <aside id="side">
+    <div class="logo">
+     ⚡ ALGORITHM
+     <b>
+      ARENA
+     </b>
+    </div>
+    <button id="homeBtn">
+     🏠 Bosh sahifa
+    </button>
+    <nav id="nav">
+    </nav>
+    <div class="sf">
+     Diskret tuzilmalar · 6-loyiha
+     <br/>
+     Cyber University
+    </div>
+   </aside>
+   <div id="content">
+    <main>
+     <!-- BOSH SAHIFA: loyiha boshqaruv paneli -->
+     \n
+     <section data-t="Bosh sahifa" id="home">
+      <div class="hero">
+       <canvas id="heroCv">
+       </canvas>
+       <div class="hin">
+        <span class="tag">
+         Diskret tuzilmalar · 6-loyiha · Cyber University
+        </span>
+        <h1>
+         ALGORITHM
+         <b>
+          ARENA
+         </b>
+        </h1>
+        <p>
+         Algorithm Performance Laboratory — algoritmlarni ishga tushiring, taqqoslang va murakkabligini matematik asoslang.
+        </p>
+        <div class="tick" id="tick">
+        </div>
+        <button class="cta" id="cta">
+         Laboratoriyaga kirish →
+        </button>
+       </div>
+      </div>
+      <h3>
+       Bo‘limlar
+      </h3>
+      <div class="mods" id="mods">
+      </div>
+      <h3>
+       Umumiy ko‘rsatkichlar
+      </h3>
+      <div class="cards" id="stats">
+      </div>
+      <h3>
+       Murakkablik sinflari
+      </h3>
+      <div class="chips" id="classes">
+      </div>
+      <h3>
+       So‘nggi testlar
+      </h3>
+      <div class="muted" id="hist">
+       Hali test yo‘q
+      </div>
+     </section>
+     <!-- 1-BO‘LIM: ALGORITHM LAB — algoritmni ishga tushirish -->
+     <section data-t="Algorithm Lab" hidden="">
+      <h2>
+       Algorithm Lab
+      </h2>
+      <div class="row">
+       <select id="labAlg">
+       </select>
+       <label>
+        n
+        <input id="labN" min="0" type="number" value="1000"/>
+       </label>
+       <button id="labRun">
+        Ishga tushirish
+       </button>
+      </div>
+      <div id="labOut">
+      </div>
+     </section>
+     <!-- 2-BO‘LIM: BENCHMARK ARENA — algoritmlarni taqqoslash -->
+     <section data-t="Benchmark Arena" hidden="">
+      <h2>
+       Benchmark Arena
+      </h2>
+      <div class="row" id="bAlgs">
+      </div>
+      <div class="row">
+       <label>
+        Hajm
+        <select id="bN">
+         <option>
+          10
+          <option>
+           100
+           <option selected="">
+            1000
+            <option>
+             10000
+             <option>
+              50000
+              <option>
+               100000
+               <option>
+                1000000
+               </option>
+              </option>
+             </option>
+            </option>
+           </option>
+          </option>
+         </option>
+        </select>
+       </label>
+       <label>
+        Holat
+        <select id="bK">
+         <option value="best">
+          Best (sorted)
+          <option selected="" value="average">
+           Average (random)
+           <option value="worst">
+            Worst (reversed)
+           </option>
+          </option>
+         </option>
+        </select>
+       </label>
+       <button id="bRun">
+        Start benchmark
+       </button>
+       <button id="bCsv">
+        CSV
+       </button>
+       <button id="bHtml">
+        HTML hisobot
+       </button>
+      </div>
+      <p class="muted">
+       Eslatma: "Best" = tartiblangan kirish (Insertion/Bubble uchun eng yaxshi, lekin Quick Sort uchun eng yomon). Har bir algoritm bir xil nusxada, 3 marta o‘lchanib, median olinadi. Sekin algoritmlar katta hajmda (&gt;50 000) xavfsizlik uchun o‘tkazib yuboriladi. Xotira —
+       <b>
+        Estimated Memory
+       </b>
+       (hisoblangan).
+      </p>
+      <div id="bOut">
+      </div>
+     </section>
+     <!-- 3-BO‘LIM: EMPIRIK TAHLIL — amaliy vaqt o‘lchovlari -->
+     <section data-t="Empirik Tahlil" hidden="">
+      <h2>
+       Empirical Analyzer — Ω · Θ · O
+      </h2>
+      <p class="muted">
+       Haqiqiy o‘lchov: qidirish, saralash va Fibonachchi uchun T(n) (ms) log–log grafikda; o‘lchangan nuqtalar c₁·g(n) ≤ T(n) ≤ c₂·g(n) tasmasi bilan solishtiriladi. Best = tartiblangan kirish (qidirishda — birinchi/o‘rtadagi element), Average = tasodifiy, Worst = teskari kirish (qidirishda — topilmaydigan element). Fibonachchi mod 10⁹+7 bilan hisoblanadi (faqat vaqt o‘lchanadi); rekursiv Fib uchun n ≤ 32. Eslatma: Quick Sort (oxirgi element pivot) tartiblangan kirishda eng yomon holatga tushadi.
+      </p>
+      <div class="row">
+       <select id="eA">
+       </select>
+       <select id="eK">
+        <option value="best">
+         Best (Ω)
+         <option selected="" value="average">
+          Average (Θ)
+          <option value="worst">
+           Worst (O)
+          </option>
+         </option>
+        </option>
+       </select>
+       <button id="eRun">
+        O‘sish + c₁/c₂ tasma
+       </button>
+       <button id="eAll">
+        Hammasini solishtirish
+       </button>
+      </div>
+      <div class="row">
+       <label>
+        n
+        <select id="tN">
+         <option>
+          10
+          <option>
+           100
+           <option selected="">
+            1000
+            <option>
+             10000
+             <option>
+              20000
+             </option>
+            </option>
+           </option>
+          </option>
+         </option>
+        </select>
+       </label>
+       <button id="tRun">
+        Ω | Θ | O jadvali (hamma algoritm)
+       </button>
+      </div>
+      <div class="muted" id="eInfo">
+      </div>
+      <canvas height="400" id="eCv" width="900">
+      </canvas>
+      <div id="eOut">
+      </div>
+     </section>
+     <!-- 4-BO‘LIM: COMPLEXITY GRAPH — murakkablik grafigi -->
+     <section data-t="Complexity Graph" hidden="" id="cx">
+      <h2>
+       Complexity Graph
+      </h2>
+      <label>
+       n =
+       <input id="cN" max="100" min="2" type="range" value="20"/>
+       <b id="cNv">
+        20
+       </b>
+      </label>
+      <canvas height="380" id="cv" width="900">
+      </canvas>
+      <div id="cInfo">
+      </div>
+      <h3>
+       Big-O / Big-Ω / Big-Θ
+      </h3>
+      <p>
+       <b>
+        Big-O
+       </b>
+       — yuqori chegara: f(n)=O(g(n)) ⇔ ∃c,n₀: f(n)≤c·g(n), n≥n₀.
+       <b>
+        Big-Ω
+       </b>
+       — quyi chegara: f(n)≥c·g(n).
+       <b>
+        Big-Θ
+       </b>
+       — aniq tartib: ham O, ham Ω. Masalan, Merge Sort: Θ(n log n); Bubble Sort (optimallashtirilgan): Ω(n) va O(n²), o‘rtacha Θ(n²).
+      </p>
+     </section>
+     <!-- 5-BO‘LIM: TIME RACE — algoritmlar poygasi -->
+     <section data-t="Time Race" hidden="">
+      <h2>
+       Time Complexity Race
+      </h2>
+      <div class="row">
+       <button id="rS">
+        Start
+       </button>
+       <button id="rP">
+        Pause
+       </button>
+       <button id="rR">
+        Resume
+       </button>
+       <button id="rX">
+        Reset
+       </button>
+       <select id="rSp">
+        <option value="slow">
+         Slow
+         <option selected="" value="normal">
+          Normal
+          <option value="fast">
+           Fast
+          </option>
+         </option>
+        </option>
+       </select>
+      </div>
+      <div class="win" id="winner">
+      </div>
+      <div id="raceGrid">
+      </div>
+     </section>
+     <!-- 6-BO‘LIM: EXPLORER — algoritm izohi va psevdokod -->
+     <section data-t="Explorer" hidden="">
+      <h2>
+       Algorithm Explorer
+      </h2>
+      <select id="exA">
+      </select>
+      <div id="exO">
+      </div>
+     </section>
+     <!-- 7-BO‘LIM: MEMORY ANALYZER — xotira tahlili -->
+     <section data-t="Memory Analyzer" hidden="">
+      <h2>
+       Memory Analyzer
+      </h2>
+      <label>
+       n
+       <input id="mN" max="1000000" min="1" type="number" value="1000"/>
+      </label>
+      <button id="mRun">
+       Tahlil
+      </button>
+      <p class="muted">
+       Qo‘shimcha xotira —
+       <b>
+        Estimated Memory
+       </b>
+       (hisoblangan: element × 8 bayt). Brauzer real xotirani aniq o‘lchay olmaydi; Chrome'da mavjud bo‘lsa, JS heap alohida ko‘rsatiladi.
+      </p>
+      <div id="mO">
+      </div>
+     </section>
+     <!-- 8-BO‘LIM: BIG-O TEORIYA — asimptotik sinflar -->
+     <section data-t="Big-O Teoriya" hidden="">
+      <h2>
+       Big-O, Big-Ω, Big-Θ
+      </h2>
+      <p>
+       <b>
+        Big-O
+       </b>
+       : f(n)=O(g(n)) ⇔ ∃c&gt;0,n₀: f(n)≤c·g(n) (yuqori chegara).
+       <b>
+        Big-Ω
+       </b>
+       : f(n)≥c·g(n) (quyi chegara).
+       <b>
+        Big-Θ
+       </b>
+       : ikkalasi ham o‘rinli (aniq tartib). Misol: 3n²+5n+2=Θ(n²). Eng yomon/o‘rtacha/eng yaxshi holat ≠ O/Θ/Ω: har bir holat uchun alohida O, Ω, Θ yozish mumkin.
+      </p>
+      <div id="th">
+      </div>
+     </section>
+     <!-- 9-BO‘LIM: TEST — bilimni tekshirish -->
+     <section data-t="Test" hidden="">
+      <h2>
+       Test Your Knowledge
+      </h2>
+      <div id="qz">
+      </div>
+     </section>
+     <!-- 10-BO‘LIM: FUNCTION ANALYZER — funksiya murakkabligi -->
+     <section data-t="Function Analyzer" hidden="">
+      <h2>
+       Function &amp; Big-O Analyzer
+      </h2>
+      <p class="muted">
+       f(n) funksiyasini kiriting. Tizim yetakchi o‘sish tartibini aniqlaydi, tanlangan g(n) uchun C va n₀ guvohlarini qidiradi hamda O, Ω, Θ baholarini tekshiradi.
+      </p>
+      <div class="card">
+       <label>
+        f(n) =
+        <input id="faExpr" style="width:min(560px,90%)" value="3*n^2 + 5*n + 7"/>
+       </label>
+       <label>
+        g(n)
+        <select id="faG">
+         <option value="1">
+          1
+         </option>
+         <option value="log">
+          log₂(n)
+         </option>
+         <option value="sqrt">
+          √n
+         </option>
+         <option value="n">
+          n
+         </option>
+         <option value="nlog">
+          n log₂(n)
+         </option>
+         <option selected="" value="n2">
+          n²
+         </option>
+         <option value="n3">
+          n³
+         </option>
+         <option value="2n">
+          2ⁿ
+         </option>
+         <option value="fact">
+          n!
+         </option>
+        </select>
+       </label>
+       <div class="muted">
+        Ruxsat etilgan yozuv: n, sonlar, + − * / ^, qavs, log(n), sqrt(n). Masalan: 7*n^3 - 2*n^2 + 4*n + 1
+       </div>
+       <button id="faRun">
+        Tahlil qilish
+       </button>
+       <div id="faOut">
+       </div>
+      </div>
+      <h3>
+       Qo‘shimcha: tayyor funksiyalar kutubxonasi
+      </h3>
+      <div class="row" id="faSamples">
+      </div>
+     </section>
+     <!-- 11-BO‘LIM: LOOP ANALYZER — sikllar amallarini sanash -->
+     <section data-t="Loop Analyzer" hidden="">
+      <h2>
+       Loop Complexity Trainer
+      </h2>
+      <p class="muted">
+       Sikl shaklini tanlang va n qiymatini o‘zgartirib, asosiy amal necha marta bajarilishini ko‘ring.
+      </p>
+      <div class="card">
+       <label>
+        Sikl turi
+        <select id="laType">
+         <option value="one">
+          Bitta sikl: i = 1 ... n
+         </option>
+         <option value="two">
+          Ichma-ich: n × n
+         </option>
+         <option value="triangle">
+          Ichki sikl: j = 1 ... i
+         </option>
+         <option value="double">
+          While: i = i × 2
+         </option>
+         <option value="half">
+          While: i = floor(i / 2)
+         </option>
+         <option value="three">
+          Uch qavatli: n × n × n
+         </option>
+         <option value="nestedlog">
+          Tashqi n, ichki log₂(n)
+         </option>
+        </select>
+       </label>
+       <label>
+        n
+        <input id="laN" max="100000" min="1" type="number" value="10"/>
+       </label>
+       <button id="laRun">
+        Hisoblash
+       </button>
+       <div id="laOut">
+       </div>
+      </div>
+     </section>
+     <!-- 12-BO‘LIM: GROWTH COMPARATOR — o‘sish tartiblarini solishtirish -->
+     <section data-t="Growth Comparator" hidden="">
+      <h2>
+       Growth Order Comparator
+      </h2>
+      <p>
+       Funksiyalarni katta n dagi o‘sish tezligi bo‘yicha solishtiring.
+      </p>
+      <div class="card">
+       <label>
+        n =
+        <input id="gcN" max="100000" min="2" type="number" value="100"/>
+       </label>
+       <button id="gcRun">
+        Taqqoslash
+       </button>
+       <div id="gcOut">
+       </div>
+      </div>
+      <h3>
+       Asosiy tartib
+      </h3>
+      <p class="chips">
+       <span>
+        1
+       </span>
+       <span>
+        log n
+       </span>
+       <span>
+        √n
+       </span>
+       <span>
+        n
+       </span>
+       <span>
+        n log n
+       </span>
+       <span>
+        n²
+       </span>
+       <span>
+        n³
+       </span>
+       <span>
+        2ⁿ
+       </span>
+       <span>
+        n!
+       </span>
+      </p>
+     </section>
+     <!-- 13-BO‘LIM: DISKRET TUZILMALAR — Master teoremasi va induksiya -->
+     <section data-t="Diskret tuzilmalar" hidden="">
+      <h2>
+       Diskret tuzilmalar bilan bog‘liqlik
+      </h2>
+      <h3>
+       Rekurrent munosabat va Master teoremasi
+      </h3>
+      <p class="muted">
+       T(n)=a·T(n/b)+nᵏ, T(1)=1. Jadvaldagi T(n) rekurrensiyani haqiqatan hisoblab chiqadi; T/g nisbati doimiyga yaqinlashsa, Θ bahosi tasdiqlanadi.
+      </p>
+      <div class="row">
+       <label>
+        a
+        <input id="dsA" max="10" min="1" type="number" value="2"/>
+       </label>
+       <label>
+        b
+        <input id="dsB" max="10" min="2" type="number" value="2"/>
+       </label>
+       <label>
+        k
+        <input id="dsK" max="4" min="0" step="0.5" type="number" value="1"/>
+       </label>
+       <button id="dsRun">
+        Hisoblash
+       </button>
+      </div>
+      <div class="row" id="dsPre">
+      </div>
+      <div id="dsOut">
+      </div>
+      <h3>
+       Algoritmlar ↔ diskret mavzular
+      </h3>
+      <table>
+       <tr>
+        <th>
+         Algoritm / tushuncha
+         <th>
+          Diskret tuzilmalar mavzusi
+         </th>
+        </th>
+       </tr>
+       <tr>
+        <td>
+         Big-O, Ω, Θ
+         <td>
+          Funksiyalar va asimptotik munosabatlar
+         </td>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Merge Sort, Binary Search
+         <td>
+          Rekurrent munosabatlar, Master teoremasi
+         </td>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Bubble / Selection / Insertion
+         <td>
+          Yig‘indilar: Σi = n(n+1)/2 (arifmetik progressiya)
+         </td>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Fibonacci
+         <td>
+          Rekurrent ketma-ketlik, matematik induksiya
+         </td>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Barcha qism to‘plamlarni tekshirish
+         <td>
+          To‘plamlar: |P(S)| = 2ⁿ
+         </td>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Barcha marshrutlar (O(n!))
+         <td>
+          Kombinatorika: o‘rin almashtirishlar
+         </td>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Heap Sort
+         <td>
+          Daraxtlar: balandligi ⌊log₂n⌋
+         </td>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Saralash quyi chegarasi
+         <td>
+          Qaror daraxti: n! barg ⇒ Ω(n log n)
+         </td>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Algoritm to‘g‘riligi
+         <td>
+          Induksiya, sikl invarianti
+         </td>
+        </td>
+       </tr>
+      </table>
+      <h3>
+       Induksiya isboti: Σ i = n(n+1)/2
+      </h3>
+      <p>
+       Baza: n=1 → 1 = 1·2/2. Qadam: Σ
+       <sub>
+        i=1..k+1
+       </sub>
+       i = k(k+1)/2 + (k+1) = (k+1)(k+2)/2. Demak Bubble Sort taqqoslashlari (n−1)+…+1 = n(n−1)/2 = Θ(n²).
+      </p>
+      <h3>
+       Saralash quyi chegarasi: log₂(n!) = Θ(n log n)
+      </h3>
+      <p>
+       Taqqoslashga asoslangan saralash qaror daraxtida kamida n! barg bo‘ladi, balandligi ≥ log₂(n!). Jadval buni hisoblab ko‘rsatadi:
+      </p>
+      <div id="dsTbl">
+      </div>
+     </section>
+    </main>
+   </div>
+  </div>
+  <script src="script.js">
+  </script>
+ </body>
+</html>
+
