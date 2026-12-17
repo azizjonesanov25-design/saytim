@@ -366,3 +366,7 @@ canvas {
         padding: 24px;
     }
 }
+.mod { text-align: left; }
+.mod i { display: block; font-style: normal; font-size: 1.8em; }
+.mod b { display: block; margin: 6px 0 2px; }
+.mod span { color: var(--muted); font-size: 0.85em; }
